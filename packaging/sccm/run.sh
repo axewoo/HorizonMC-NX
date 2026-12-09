@@ -104,6 +104,12 @@ export RUST_BACKTRACE=1
 # The Switch's Tegra X1 has Vulkan through NVIDIA's L4T driver; wgpu picks it, then falls back to GL.
 ARGS=(--resources "$RES" --game-dir "$HERE/game" --name "$PLAYER_NAME" --home "$HERE/home")
 
+# Online play on the console itself: the title screen's Sign In (a code entered on a phone), with
+# your own Mojang-approved Azure app ID (README, section 5). The account stays in game/account.json.
+if [ -n "${MSA_CLIENT_ID:-}" ]; then
+  export HORIZON_MSA_CLIENT_ID="$MSA_CLIENT_ID" HORIZON_ACCOUNT_BUTTON=1
+fi
+
 # Online play: session.json, made on the PC by `horizon-launcher account session <name>` (README, section 5).
 # Its Minecraft token lasts about a day; the game deletes the file it reads, so it gets a copy.
 SESSION="$HERE/session.json"
