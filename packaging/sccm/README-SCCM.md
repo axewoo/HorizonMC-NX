@@ -145,8 +145,23 @@ Forge `.jar` mods never run in Horizon.
 
 ## 5. Online servers and your skin
 
-**Online servers** need your Microsoft account. The Switch can't sign in by itself, so the PC launcher hands it
-a session: a Minecraft token that lasts about a day. Once per play day, with the Switch on, run on the PC
+**Online servers** need your Microsoft account. There are two ways in.
+
+**Sign in on the Switch** (once, then it stays signed in). Microsoft only lets apps that Mojang approved sign in
+to Minecraft, so you need your own approved Azure app ID:
+
+1. At [portal.azure.com](https://portal.azure.com), **App registrations → New registration**: any name,
+   **Personal Microsoft accounts only**, no redirect URI. Under **Authentication**, set **Allow public client
+   flows** to **Yes**. Copy the **Application (client) ID** from **Overview**.
+2. Ask Mojang to approve it with the form at [aka.ms/mce-reviewappid](https://aka.ms/mce-reviewappid). Until the
+   approval email, sign-in fails at the Minecraft step.
+3. Put it in `horizon-sccm.conf` as `MSA_CLIENT_ID=<the ID>`. The title screen gets a **Sign In** button beside
+   Realms: open the page it shows on your phone and enter the code.
+
+The account is kept in `game/account.json` (with a token that signs in as you) until you press **Sign Out**.
+
+**Or a session from the PC launcher**: a Minecraft token that lasts about a day. Once per play day, with the
+Switch on, run on the PC
 (`<you>` is your Minecraft name, the AppImage is the launcher you installed in step 1):
 
 ```fish
@@ -168,7 +183,7 @@ scp ~/Downloads/my-skin.png $sw:Applications/ports/horizon/skin.png
 
 ## 6. Other settings
 
-`horizon-sccm.conf` in the port folder: player name and skin model for offline play, fullscreen, the SD sync, the mod
+`horizon-sccm.conf` in the port folder: player name and skin model for offline play, the sign-in app ID, fullscreen, the SD sync, the mod
 auto-enable and keeping the screen awake.
 
 ## 7. Native mods
