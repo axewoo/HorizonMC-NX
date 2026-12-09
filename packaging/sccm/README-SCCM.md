@@ -40,9 +40,9 @@ Commands below are for a Linux PC with the fish shell.
    find ~/.local/share/horizon-launcher/versions -maxdepth 4 -type d -path '*/.local/horizon-client/26.3'
    ```
 
-   You get a folder like `versions/nightly-2026-11-13-9f42064/.local/horizon-client/26.3` (about 800 MB).
+   You get a folder like `versions/nightly-2026-12-06-11cd443/.local/horizon-client/26.3` (about 800 MB).
 
-**The Switch build must match that launcher version.** The last part of the folder name (`9f42064`) is the
+**The Switch build must match that launcher version.** The last part of the folder name (`11cd443`) is the
 Horizon commit. The port's `HORIZON_COMMIT` file says which commit it was built from. When they differ the game
 stops at start with "world resources failed to load ... re-run horizon-prepare". To build the port for another
 launcher nightly, run the **SCCM Retro port** workflow in GitHub Actions with that commit as `horizon_ref` (and
@@ -60,7 +60,7 @@ Copying 800 MB over Wi-Fi can freeze SCCM Retro, so put the SD card in the PC in
    ```fish
    cd ~/Downloads; rm -rf horizon horizon-sccm-aarch64.tar.gz
    unzip -o horizon-sccm-aarch64.zip; tar -xzf horizon-sccm-aarch64.tar.gz
-   set res ~/.local/share/horizon-launcher/versions/nightly-2026-11-13-9f42064/.local/horizon-client/26.3
+   set res ~/.local/share/horizon-launcher/versions/nightly-2026-12-06-11cd443/.local/horizon-client/26.3
    set home /run/media/$USER/SWR-FED/home/sccm
    set port $home/Applications/ports/horizon
    set own (stat -c %u:%g $home)

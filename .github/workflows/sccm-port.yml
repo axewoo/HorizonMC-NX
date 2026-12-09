@@ -36,8 +36,8 @@ jobs:
       CARGO_PROFILE_RELEASE_DEBUG: line-tables-only
       # The game must match the resources the player prepared with the Horizon launcher: build the
       # launcher's nightly commit (its folder name ends in it), not this branch's newer main.
-      # Nightly 2026-11-13: versions/nightly-2026-11-13-9f42064.
-      HORIZON_REF: ${{ inputs.horizon_ref || '9f42064c11efe7ef3e5ed2baad7ddc2a3b36eea0' }}
+      # Nightly 2026-12-06: versions/nightly-2026-12-06-11cd443.
+      HORIZON_REF: ${{ inputs.horizon_ref || '11cd4438f756aa5ed1fb90802dfde0cf7a9e38be' }}
       NATIVE_MODS: ${{ inputs.native_mods }}
       # horizon-mixins at least this new, the pin of the launcher at the default nightly.
       MIXINS_FLOOR: 5a64af938ec86b00d53d16a408aabc0038fb3e57
